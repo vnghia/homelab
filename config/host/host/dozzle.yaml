@@ -3,7 +3,7 @@ docker:
     remote:
       dozzle:
         repo: ghcr.io/amir20/dozzle
-        tag: "v11.5.0"
+        tag: "v11.6.0"
   volumes:
     local:
       dozzle-cert:
