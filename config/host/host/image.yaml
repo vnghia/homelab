@@ -3,7 +3,7 @@ docker:
     remote:
       alpine:
         repo: alpine
-        tag: "3.24.4"
+        tag: "3.25.0"
       python-alpine:
         repo: python
         tag: "3.15.2-alpine3.24"
