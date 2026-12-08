@@ -3,7 +3,7 @@ docker:
     remote:
       ntfy:
         repo: binwiederhier/ntfy
-        tag: "v2.38.3"
+        tag: "v2.38.4"
   volumes:
     local:
       ntfy-cache:
