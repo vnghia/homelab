@@ -5,7 +5,6 @@ ARG BARMAN_VERSION
 RUN apk add --update --no-cache \
     file zstd tar \
     py3-setuptools py3-zstandard \
-    postgresql16-client \
     postgresql17-client
 
 RUN apk add --update --no-cache \
