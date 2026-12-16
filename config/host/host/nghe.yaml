@@ -54,6 +54,3 @@ services:
         NGHE__LOG__TIME: false
         NGHE__LOG__FORMAT: json
         NGHE__S3__ENABLE: true
-        NGHE__INTEGRATION__SPOTIFY__ID:
-        NGHE__INTEGRATION__SPOTIFY__SECRET:
-        NGHE__INTEGRATION__LASTFM__KEY:
