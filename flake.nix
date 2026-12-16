@@ -23,7 +23,7 @@
           uv
 
           docker-client
-          kanidm_1_11
+          kanidm_1_12
           kanidm-provision
           restic
         ];
