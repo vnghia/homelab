@@ -5,7 +5,7 @@ import logging
 from collections.abc import AsyncGenerator, Iterable
 from typing import Any, ClassVar, Self
 
-from hatchet_sdk import Context, Hatchet
+from hatchet_sdk import ConcurrencyStrategy, Context, Hatchet
 from hatchet_sdk.runnables.workflow import BaseWorkflow, Standalone
 from homelab_hatchet_tool import constant
 from homelab_hatchet_tool.config import Config, ConfigDependency
@@ -305,7 +305,11 @@ class Barman:
         @hatchet.task(
             name=f"{cls.SERVICE}-cron",
             on_crons=["* * * * *"],
-            concurrency=1,
+            concurrency=ConcurrencyStrategy(
+                expression="'constant'",
+                max_runs=1,
+                strategy="CANCEL_QUEUED_EXCEPT_NEWEST",
+            ),
             desired_worker_labels=[
                 constant.DESIRED_HOST_LABEL,
                 constant.DESIRED_DOCKER_LABEL,
