@@ -242,7 +242,7 @@ class Restic:
     SERVICE = HatchetResticModelConfig.RESTIC
     RESTIC_FORGET = f"{SERVICE}-forget"
 
-    SCHEDULE_TIMEOUT = datetime.timedelta(hours=6)
+    SCHEDULE_TIMEOUT = datetime.timedelta(hours=24)
     CONCURRENCY = 5
 
     _restic_backup_workflow: Standalone[HatchetResticBackupInputModel, None] | None
