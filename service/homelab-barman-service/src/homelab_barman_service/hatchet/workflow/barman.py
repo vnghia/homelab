@@ -5,7 +5,7 @@ import logging
 from collections.abc import AsyncGenerator, Iterable
 from typing import Any, ClassVar, Self
 
-from hatchet_sdk import Context, EmptyModel, Hatchet
+from hatchet_sdk import Context, Hatchet
 from hatchet_sdk.runnables.workflow import BaseWorkflow, Standalone
 from homelab_hatchet_tool import constant
 from homelab_hatchet_tool.config import Config, ConfigDependency
@@ -222,7 +222,7 @@ class Barman:
                     HatchetBarmanBackupInputModel(
                         profiles=profile, backup=backup, barman=barman_config
                     ),
-                    key=profile,
+                    child_key=profile,
                     additional_metadata=constant.build_labels(cls.SERVICE)
                     | {f"{cls.SERVICE}-profile": profile},
                     desired_worker_labels=[
@@ -248,7 +248,7 @@ class Barman:
                     HatchetBarmanRestoreInputModel(
                         profiles=profile, restore=restore, barman=barman_config
                     ),
-                    key=profile,
+                    child_key=profile,
                     additional_metadata=constant.build_labels(cls.SERVICE)
                     | {f"{cls.SERVICE}-profile": profile},
                     desired_worker_labels=[
@@ -288,7 +288,7 @@ class Barman:
                     HatchetBarmanCheckInputModel(
                         profiles=profile, check=check, barman=barman_config
                     ),
-                    key=profile,
+                    child_key=profile,
                     additional_metadata=constant.build_labels(cls.SERVICE)
                     | {f"{cls.SERVICE}-profile": profile},
                     desired_worker_labels=[
@@ -313,7 +313,7 @@ class Barman:
             default_additional_metadata=constant.build_labels(cls.SERVICE),
         )
         async def barman_cron(
-            input: EmptyModel, context: Context, config: ConfigDependency
+            input: None, context: Context, config: ConfigDependency
         ) -> None:
             barman_config = await HatchetBarmanContainerConfig.load(config)
             await Docker.exec_container(context, barman_config.build_cron_model())

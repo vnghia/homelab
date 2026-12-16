@@ -34,7 +34,7 @@ class WorkflowLoader:
         for path in self.config.workflow_dir.glob("*.py"):
             WorkflowModule.load(self.hatchet, self.worker, self.namespace, path)
 
-        for workflow_data in self.hatchet.workflows.list(self.namespace).rows or []:
+        for workflow_data in self.hatchet.workflows.list(workflow_name=self.namespace):
             if self.namespace and not workflow_data.name.startswith(self.namespace):
                 continue
 

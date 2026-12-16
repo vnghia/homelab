@@ -6,8 +6,7 @@ from typing import Any
 import aiofiles
 import croniter
 from dateutil import tz
-from hatchet_sdk import Context, EmptyModel, Hatchet
-from hatchet_sdk.clients.rest.models.scheduled_run_status import ScheduledRunStatus
+from hatchet_sdk import Context, Hatchet
 from hatchet_sdk.runnables.workflow import BaseWorkflow
 from homelab_hatchet_tool import constant
 from homelab_hatchet_tool.config import Config, ConfigDependency
@@ -37,7 +36,7 @@ class Scheduler:
             default_additional_metadata=constant.build_labels(cls.NAME),
         )
         async def scheduler(
-            input: EmptyModel, context: Context, config: ConfigDependency
+            input: None, context: Context, config: ConfigDependency
         ) -> None:
             now = datetime.datetime.now(tz.tzlocal())
             workflow_loader = WorkflowLoader.instance()
@@ -70,18 +69,16 @@ class Scheduler:
                     metadata = cls.METADATA | {cls.LABEL_NAME: namespaced_name}
 
                     need_schedule = True
-                    scheduled_workflows = (
-                        await hatchet.scheduled.aio_list(
-                            workflow_id=workflow.id,
-                            statuses=[ScheduledRunStatus.SCHEDULED],
-                            additional_metadata=metadata,
-                        )
-                    ).rows
+                    scheduled_workflows = await hatchet.scheduled.aio_list(
+                        workflow_id=workflow.id,
+                        statuses=["SCHEDULED"],
+                        additional_metadata=metadata,
+                    )
                     if scheduled_workflows:
                         for scheduled_workflow in scheduled_workflows:
                             if scheduled_workflow.trigger_at < next_run:
                                 await hatchet.scheduled.aio_delete(
-                                    scheduled_id=scheduled_workflow.metadata.id
+                                    scheduled_id=scheduled_workflow.id
                                 )
                             else:
                                 logger.info(
@@ -96,9 +93,7 @@ class Scheduler:
                         await hatchet.scheduled.aio_create(
                             workflow_name=workflow.name,
                             trigger_at=next_run.astimezone(datetime.UTC),
-                            input=workflow.model.input_validator.validate_python(
-                                model.input or {}
-                            ).model_dump(mode="json"),
+                            input=model.input or {},
                             additional_metadata=metadata,
                         )
 

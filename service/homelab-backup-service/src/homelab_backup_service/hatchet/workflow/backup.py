@@ -75,7 +75,7 @@ class Backup:
             [
                 backup_workflow.create_bulk_run_item(
                     HatchetBackupModel(service=service, backup=backup_config),
-                    key=service,
+                    child_key=service,
                     additional_metadata=constant.build_labels(service),
                     desired_worker_labels=[
                         constant.DESIRED_HOST_LABEL,

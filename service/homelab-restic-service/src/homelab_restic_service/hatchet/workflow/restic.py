@@ -5,10 +5,8 @@ from collections.abc import Iterable
 from typing import Any, ClassVar, Self
 
 from hatchet_sdk import (
-    ConcurrencyExpression,
-    ConcurrencyLimitStrategy,
+    ConcurrencyStrategy,
     Context,
-    EmptyModel,
     Hatchet,
 )
 from hatchet_sdk.runnables.workflow import BaseWorkflow, Standalone
@@ -317,7 +315,7 @@ class Restic:
                     HatchetResticBackupInputModel(
                         profiles=profile, backup=backup, restic=restic_config
                     ),
-                    key=profile,
+                    child_key=profile,
                     additional_metadata=constant.build_labels(cls.SERVICE)
                     | {f"{cls.SERVICE}-profile": profile},
                     desired_worker_labels=[
@@ -343,7 +341,7 @@ class Restic:
                     HatchetResticRestoreInputModel(
                         profiles=profile, restore=restore, restic=restic_config
                     ),
-                    key=profile,
+                    child_key=profile,
                     additional_metadata=constant.build_labels(cls.SERVICE)
                     | {f"{cls.SERVICE}-profile": profile},
                     desired_worker_labels=[
@@ -369,7 +367,7 @@ class Restic:
                     HatchetResticCheckInputModel(
                         profiles=profile, check=check, restic=restic_config
                     ),
-                    key=profile,
+                    child_key=profile,
                     additional_metadata=constant.build_labels(cls.SERVICE)
                     | {f"{cls.SERVICE}-profile": profile},
                     desired_worker_labels=[
@@ -395,7 +393,7 @@ class Restic:
                     HatchetResticForgetInputModel(
                         profiles=profile, forget=forget, restic=restic_config
                     ),
-                    key=profile,
+                    child_key=profile,
                     additional_metadata=constant.build_labels(cls.SERVICE)
                     | {f"{cls.SERVICE}-profile": profile},
                     desired_worker_labels=[
@@ -421,7 +419,7 @@ class Restic:
                     HatchetResticPruneInputModel(
                         profiles=profile, prune=prune, restic=restic_config
                     ),
-                    key=profile,
+                    child_key=profile,
                     additional_metadata=constant.build_labels(cls.SERVICE)
                     | {f"{cls.SERVICE}-profile": profile},
                     desired_worker_labels=[
@@ -441,15 +439,15 @@ class Restic:
             schedule_timeout=cls.SCHEDULE_TIMEOUT,
             execution_timeout=Docker.DOCKER_TIMEOUT,
             concurrency=[
-                ConcurrencyExpression(
+                ConcurrencyStrategy(
                     expression=f'"restic-host-%s".format([additional_metadata.{constant.HOST_LABEL}])',
                     max_runs=cls.CONCURRENCY,
-                    limit_strategy=ConcurrencyLimitStrategy.GROUP_ROUND_ROBIN,
+                    strategy="GROUP_ROUND_ROBIN",
                 ),
-                ConcurrencyExpression(
+                ConcurrencyStrategy(
                     expression=r"""(type(input.profiles) == string && has(input.restic) && input.restic != null) ? ("restic-%s".format([input.profiles in input.restic.restic.profiles ? input.restic.restic.profiles[input.profiles].repository : input.profiles])) : "restic-backup-spawn-%s".format([type(input.profiles) == list ? input.profiles.join("-") : input.profiles])""",
                     max_runs=cls.CONCURRENCY,
-                    limit_strategy=ConcurrencyLimitStrategy.GROUP_ROUND_ROBIN,
+                    strategy="GROUP_ROUND_ROBIN",
                 ),
             ],
             desired_worker_labels=[
@@ -484,10 +482,10 @@ class Restic:
             schedule_timeout=cls.SCHEDULE_TIMEOUT,
             execution_timeout=Docker.DOCKER_TIMEOUT,
             concurrency=[
-                ConcurrencyExpression(
+                ConcurrencyStrategy(
                     expression=r"""(type(input.profiles) == string && has(input.restic) && input.restic != null) ? ("restic-%s".format([input.profiles in input.restic.restic.profiles ? input.restic.restic.profiles[input.profiles].repository : input.profiles])) : "restic-restore-spawn-%s".format([type(input.profiles) == list ? input.profiles.join("-") : input.profiles])""",
                     max_runs=cls.CONCURRENCY,
-                    limit_strategy=ConcurrencyLimitStrategy.GROUP_ROUND_ROBIN,
+                    strategy="GROUP_ROUND_ROBIN",
                 ),
             ],
             desired_worker_labels=[
@@ -522,10 +520,10 @@ class Restic:
             schedule_timeout=cls.SCHEDULE_TIMEOUT,
             execution_timeout=Docker.DOCKER_TIMEOUT,
             concurrency=[
-                ConcurrencyExpression(
+                ConcurrencyStrategy(
                     expression=r"""(type(input.profiles) == string && has(input.restic) && input.restic != null) ? ("restic-%s".format([input.profiles in input.restic.restic.profiles ? input.restic.restic.profiles[input.profiles].repository : input.profiles])) : "restic-check-spawn-%s".format([type(input.profiles) == list ? input.profiles.join("-") : input.profiles])""",
                     max_runs=1,
-                    limit_strategy=ConcurrencyLimitStrategy.GROUP_ROUND_ROBIN,
+                    strategy="GROUP_ROUND_ROBIN",
                 )
             ],
             desired_worker_labels=[
@@ -562,10 +560,10 @@ class Restic:
             schedule_timeout=cls.SCHEDULE_TIMEOUT,
             execution_timeout=Docker.DOCKER_TIMEOUT,
             concurrency=[
-                ConcurrencyExpression(
+                ConcurrencyStrategy(
                     expression=r"""(type(input.profiles) == string && has(input.restic) && input.restic != null) ? ("restic-%s".format([input.profiles in input.restic.restic.profiles ? input.restic.restic.profiles[input.profiles].repository : input.profiles])) : "restic-forget-spawn-%s".format([type(input.profiles) == list ? input.profiles.join("-") : input.profiles])""",
                     max_runs=1,
-                    limit_strategy=ConcurrencyLimitStrategy.GROUP_ROUND_ROBIN,
+                    strategy="GROUP_ROUND_ROBIN",
                 )
             ],
             desired_worker_labels=[
@@ -600,10 +598,10 @@ class Restic:
             schedule_timeout=cls.SCHEDULE_TIMEOUT,
             execution_timeout=Docker.DOCKER_TIMEOUT,
             concurrency=[
-                ConcurrencyExpression(
+                ConcurrencyStrategy(
                     expression=r"""(type(input.profiles) == string && has(input.restic) && input.restic != null) ? ("restic-%s".format([input.profiles in input.restic.restic.profiles ? input.restic.restic.profiles[input.profiles].repository : input.profiles])) : "restic-prune-spawn-%s".format([type(input.profiles) == list ? input.profiles.join("-") : input.profiles])""",
                     max_runs=1,
-                    limit_strategy=ConcurrencyLimitStrategy.GROUP_ROUND_ROBIN,
+                    strategy="GROUP_ROUND_ROBIN",
                 )
             ],
             desired_worker_labels=[
@@ -646,7 +644,7 @@ class Restic:
             default_additional_metadata=constant.build_labels(cls.SERVICE),
         )
         async def restic_forget_prune_check(
-            input: EmptyModel,
+            input: None,
             context: Context,
             config: ConfigDependency,
         ) -> None:

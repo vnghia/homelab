@@ -8,10 +8,10 @@ def log_to_server(
     message: str,
     level: LogLevel = LogLevel.INFO,
 ) -> None:
-    context.log_sender.publish(
+    context._log_sender.publish(
         record=LogRecord(
             message=message,
-            step_run_id=context.step_run_id,
+            task_run_external_id=context._task_run_external_id,
             level=level,
             task_retry_count=context.retry_count,
         )

@@ -1,4 +1,4 @@
-from hatchet_sdk import ClientConfig, Hatchet
+from hatchet_sdk import ClientConfig, Hatchet, WorkerLabel
 from homelab_hatchet_tool import constant
 from homelab_hatchet_tool.config import Config
 from homelab_hatchet_tool.docker import Docker
@@ -22,10 +22,10 @@ def main() -> None:
         + ((constant.NAMESPACE_SEPARATOR + config.name) if config.name else ""),
         slots=config.slots,
         durable_slots=config.durable_slots,
-        labels={
-            constant.HOST_LABEL: constant.HOST_VALUE,
-            constant.DOCKER_LABEL: constant.DOCKER_VALUE,
-        },
+        labels=[
+            WorkerLabel(key=constant.HOST_LABEL, value=constant.HOST_VALUE),
+            WorkerLabel(key=constant.DOCKER_LABEL, value=constant.DOCKER_VALUE),
+        ],
     )
 
     namespace = constant.HOST_VALUE

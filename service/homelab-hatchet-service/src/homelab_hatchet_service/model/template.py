@@ -1,6 +1,6 @@
 from typing import Any
 
-from hatchet_sdk import Context, EmptyModel, Hatchet  # noqa: F401
+from hatchet_sdk import Context, Hatchet  # noqa: F401
 from hatchet_sdk.runnables.workflow import BaseWorkflow
 from homelab_hatchet_tool import constant  # noqa: F401
 from homelab_hatchet_tool.config import Config, ConfigDependency  # noqa: F401

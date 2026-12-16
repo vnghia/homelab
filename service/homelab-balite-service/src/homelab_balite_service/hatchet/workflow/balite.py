@@ -163,7 +163,7 @@ class Balite:
                     HatchetBaliteBackupInputModel(
                         profiles=profile, backup=backup, balite=balite_config
                     ),
-                    key=profile,
+                    child_key=profile,
                     additional_metadata=constant.build_labels(cls.SERVICE)
                     | {f"{cls.SERVICE}-profile": profile},
                     desired_worker_labels=[

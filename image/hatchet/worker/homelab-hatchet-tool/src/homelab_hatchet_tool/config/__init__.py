@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Annotated, ClassVar, Self
 
 import aiofiles
-from hatchet_sdk import Context, Depends, EmptyModel
+from hatchet_sdk import Context, Depends
 from homelab_pydantic import HomelabBaseModel
 from pydantic import PositiveInt, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
@@ -62,9 +62,9 @@ class Config(BaseSettings):
             cls.instance = cls()
         return cls.instance
 
-    @classmethod
-    def dependency(cls, input: EmptyModel, ctx: Context) -> Self:
-        return cls.load()
+    @staticmethod
+    def dependency(input: None, ctx: Context) -> Config:
+        return Config.load()
 
     async def load_service[T: HomelabBaseModel](
         self, service: str, key: str | None, type: type[T]

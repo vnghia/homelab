@@ -22,12 +22,11 @@ class Workflow:
 
     @classmethod
     def from_model(cls, hatchet: Hatchet, model: BaseWorkflow[Any]) -> Self:
-        rows = hatchet.workflows.list(model.name).rows
+        rows = hatchet.workflows.list(workflow_name=model.name)
         data = None
-        if rows:
-            for row in rows:
-                if row.name == model.name:
-                    data = row
+        for row in rows:
+            if row.name == model.name:
+                data = row
         if not data:
             raise RuntimeError(f"Expecting workflow named {model.name}, got {rows}")
         return cls(data=data, model=model)
