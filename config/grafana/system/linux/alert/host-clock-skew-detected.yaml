@@ -2,7 +2,7 @@ spec:
   annotations:
     description: Clock at {{ $labels.host }} is out of sync by more than 0.05s. Ensure NTP is configured correctly on this host.
     summary: Clock skew detected.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -53,7 +53,7 @@ spec:
     entity_type: host
     severity: warning
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

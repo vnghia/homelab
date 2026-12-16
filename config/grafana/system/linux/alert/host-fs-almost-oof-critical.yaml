@@ -2,7 +2,7 @@ spec:
   annotations:
     description: Filesystem on {{ $labels.device }}, mounted on {{ $labels.mountpoint }}, at {{ $labels.host }} has only {{ printf "%.2f" $value }}% available inodes left.
     summary: Filesystem has less than 3% inodes left.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -53,7 +53,7 @@ spec:
     entity_type: filesystem
     severity: critical
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

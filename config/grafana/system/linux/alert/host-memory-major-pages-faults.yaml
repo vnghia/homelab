@@ -4,7 +4,7 @@ spec:
       Memory major pages are occurring at very high rate at {{ $labels.host }}, 500 major page faults per second for the last 15 minutes, is currently at {{ printf "%.2f" $value }}.
       Please check that there is enough memory available at this instance.
     summary: Memory major page faults are occurring at very high rate.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -52,7 +52,7 @@ spec:
     entity_type: host
     severity: warning
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

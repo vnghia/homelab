@@ -2,7 +2,7 @@ spec:
   annotations:
     description: Filesystem on {{ $labels.device }}, mounted on {{ $labels.mountpoint }}, at {{ $labels.host }} has only {{ printf "%.2f" $value }}% available space left and is filling up fast.
     summary: Filesystem is predicted to run out of space within the next 4 hours.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -55,7 +55,7 @@ spec:
     entity_type: filesystem
     severity: critical
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

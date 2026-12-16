@@ -4,7 +4,7 @@ spec:
       Systemd service {{ $labels.name }} has entered failed state at {{ $labels.host }}.
       If this service is not required anymore, remove it or run `systemctl reset-failed {{ $labels.name }}` in order to reset the failed counter.
     summary: Systemd service has entered failed state.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -52,7 +52,7 @@ spec:
     entity_type: host
     severity: warning
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

@@ -2,7 +2,7 @@ spec:
   annotations:
     description: Clock at {{ $labels.host }} is not synchronising. Ensure NTP is configured on this host.
     summary: Clock not synchronising.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -50,7 +50,7 @@ spec:
     entity_type: host
     severity: warning
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

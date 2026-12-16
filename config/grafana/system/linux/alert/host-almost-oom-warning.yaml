@@ -3,7 +3,7 @@ spec:
     description: |
       Memory is filling up at {{ $labels.host }}, has been above 80% for the last 10 minutes, is currently at {{ printf "%.2f" $value }}%.
     summary: Host is using more than 80% of available memory.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -51,7 +51,7 @@ spec:
     entity_type: host
     severity: warning
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

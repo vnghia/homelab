@@ -2,7 +2,7 @@ spec:
   annotations:
     description: At least one device in RAID array at {{ $labels.host }} failed. Array '{{ $labels.device }}' needs attention and possibly a disk swap.
     summary: Failed device in RAID array.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -49,7 +49,7 @@ spec:
     entity_type: host
     severity: warning
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

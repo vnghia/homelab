@@ -4,7 +4,7 @@ spec:
       System load per core at {{ $labels.host }} has been above 2 for the last 15 minutes, is currently at {{ printf "%.2f" $value }}.
       This might indicate this instance resources saturation and can cause it becoming unresponsive.
     summary: System saturated, load per core is very high.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -52,7 +52,7 @@ spec:
     entity_type: host
     severity: warning
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

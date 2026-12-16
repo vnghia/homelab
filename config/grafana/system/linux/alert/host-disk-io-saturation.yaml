@@ -4,7 +4,7 @@ spec:
       Disk IO queue (aqu-sq) is high on {{ $labels.device }} at {{ $labels.host }}, has been above 10 for the last 30 minutes, is currently at {{ printf "%.2f" $value }}.
       This symptom might indicate disk saturation.
     summary: Disk IO queue is high.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -52,7 +52,7 @@ spec:
     entity_type: host
     severity: warning
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

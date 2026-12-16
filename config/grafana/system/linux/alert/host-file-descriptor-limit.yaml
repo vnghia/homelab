@@ -2,7 +2,7 @@ spec:
   annotations:
     description: File descriptors limit at {{ $labels.host }} is currently at {{ printf "%.2f" $value }}%.
     summary: Kernel is predicted to exhaust file descriptors limit soon.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -50,7 +50,7 @@ spec:
     entity_type: host
     severity: warning
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

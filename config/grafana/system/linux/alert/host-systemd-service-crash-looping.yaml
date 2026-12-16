@@ -2,7 +2,7 @@ spec:
   annotations:
     description: Systemd service {{ $labels.name }} has been restarted too many times at {{ $labels.host }} for the last 15 minutes. Please check if service is crash looping.
     summary: Systemd service keeps restaring, possibly crash looping.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -50,7 +50,7 @@ spec:
     entity_type: host
     severity: warning
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

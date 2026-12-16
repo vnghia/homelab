@@ -2,7 +2,7 @@ spec:
   annotations:
     description: RAID array '{{ $labels.device }}' at {{ $labels.host }} is in degraded state due to one or more disks failures. Number of spare drives is insufficient to fix issue automatically.
     summary: RAID Array is degraded.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -50,7 +50,7 @@ spec:
     entity_type: host
     severity: critical
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

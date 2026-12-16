@@ -2,7 +2,7 @@ spec:
   annotations:
     description: Node {{ $labels.host }} has rebooted {{ $value | humanize }} seconds ago.
     summary: Node has rebooted.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -48,7 +48,7 @@ spec:
     entity_type: host
     severity: info
   missingSeriesEvalsToResolve: 1
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

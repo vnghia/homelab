@@ -4,7 +4,7 @@ spec:
       CPU usage at {{ $labels.host }} has been above 90% for the last 15 minutes, is currently at {{ printf "%.2f" $value }}%.
       Note that 'iowait' CPU mode is excluded from total utilization.
     summary: High CPU usage.
-  execErrState: OK
+  execErrState: Ok
   expressions:
     query:
       datasourceUID:
@@ -52,7 +52,7 @@ spec:
     entity_type: host
     severity: info
   missingSeriesEvalsToResolve: 2
-  noDataState: OK
+  noDataState: Ok
   notificationSettings:
     receiver:
       svariable: DEFAULT_CONTACT_POINT

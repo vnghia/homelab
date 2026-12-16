@@ -1,5 +1,6 @@
 from typing import Any
 
+import orjson
 import pulumiverse_grafana as grafana
 from homelab_docker.extract import ExtractorArgs
 from homelab_docker.extract.global_ import GlobalExtractor
@@ -8,17 +9,28 @@ from pulumi import Output, ResourceOptions
 from . import schema
 
 
-def to_expression(model: schema.AlertRuleExpression) -> str:
-    return model.model_dump_json(
-        by_alias=False, exclude_defaults=True, exclude_none=True
-    ).replace("from_", "from")
+def to_expression(
+    model: schema.AlertRuleExpression,
+) -> grafana.alerting.v1beta1.AlertRuleSpecExpressionsArgs:
+    return grafana.alerting.v1beta1.AlertRuleSpecExpressionsArgs(
+        model=orjson.dumps(model.model).decode(),
+        datasource_uid=model.datasource_uid.root if model.datasource_uid else None,
+        query_type=model.query_type,
+        relative_time_range=grafana.alerting.v1beta1.AlertRuleSpecExpressionsRelativeTimeRangeArgs(
+            from_=model.relative_time_range.from_.root,
+            to=model.relative_time_range.to.root,
+        )
+        if model.relative_time_range
+        else None,
+        source=model.source,
+    )
 
 
 def to_args(
     spec: str,
-) -> grafana.alerting.v0alpha1.AlertRuleSpecArgs:
+) -> grafana.alerting.v1beta1.AlertRuleSpecArgs:
     model = schema.AlertRuleSpec.model_validate_json(spec)
-    return grafana.alerting.v0alpha1.AlertRuleSpecArgs(
+    return grafana.alerting.v1beta1.AlertRuleSpecArgs(
         annotations={k: v.root for k, v in model.annotations.items()}
         if model.annotations
         else None,
@@ -29,8 +41,8 @@ def to_args(
         labels={k: v.root for k, v in model.labels.items()} if model.labels else None,
         missing_series_evals_to_resolve=model.missing_series_evals_to_resolve,
         no_data_state=model.no_data_state,
-        notification_settings=grafana.alerting.v0alpha1.AlertRuleSpecNotificationSettingsArgs(
-            simplified_routing=grafana.alerting.v0alpha1.AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs(
+        notification_settings=grafana.alerting.v1beta1.AlertRuleSpecNotificationSettingsArgs(
+            simplified_routing=grafana.alerting.v1beta1.AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs(
                 active_timings=[
                     i.root for i in model.notification_settings.active_time_intervals
                 ]
@@ -56,15 +68,15 @@ def to_args(
         )
         if model.notification_settings
         else None,
-        panel_ref={
-            "dashboard_uid": model.panel_ref.dashboard_uid,
-            "panel_id": str(model.panel_ref.panel_id),
-        }
+        panel_ref=grafana.alerting.v1beta1.AlertRuleSpecPanelRefArgs(
+            dashboard_uid=model.panel_ref.dashboard_uid,
+            panel_id=model.panel_ref.panel_id,
+        )
         if model.panel_ref
         else None,
         paused=model.paused,
         title=model.title,
-        trigger=grafana.alerting.v0alpha1.AlertRuleSpecTriggerArgs(
+        trigger=grafana.alerting.v1beta1.AlertRuleSpecTriggerArgs(
             interval=model.trigger.interval.root
         ),
     )
@@ -77,10 +89,10 @@ def provision_alert_rule(
     opts: ResourceOptions,
     extractor_args: ExtractorArgs,
 ) -> None:
-    grafana.alerting.v0alpha1.AlertRule(
+    grafana.alerting.v1beta1.AlertRule(
         uid,
         opts=opts,
-        metadata=grafana.alerting.v0alpha1.AlertRuleMetadataArgs(
+        metadata=grafana.alerting.v1beta1.AlertRuleMetadataArgs(
             uid=uid, folder_uid=folder_uid
         ),
         spec=(
