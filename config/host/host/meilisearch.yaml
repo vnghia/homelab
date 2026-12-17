@@ -3,7 +3,7 @@ docker:
     remote:
       meilisearch:
         repo: getmeili/meilisearch
-        tag: "v1.60.1"
+        tag: "v1.60.2"
 services:
   meilisearch:
     config: {}
