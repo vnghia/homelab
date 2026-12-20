@@ -310,6 +310,7 @@ class Barman:
                 max_runs=1,
                 strategy="CANCEL_QUEUED_EXCEPT_NEWEST",
             ),
+            execution_timeout=datetime.timedelta(minutes=5),
             desired_worker_labels=[
                 constant.DESIRED_HOST_LABEL,
                 constant.DESIRED_DOCKER_LABEL,
