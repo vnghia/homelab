@@ -67,6 +67,8 @@ services:
     databases:
       postgres:
         postgres:
+          versions:
+            - 19
           envs:
             TZ: UTC
     keepasses:
@@ -118,6 +120,7 @@ services:
       image: hatchet
       databases:
         - postgres:
+          version: 19
           envs:
             env: DATABASE_URL
       hosts:

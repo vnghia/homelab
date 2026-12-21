@@ -42,7 +42,9 @@ services:
                 svariable: PORT
     databases:
       postgres:
-        postgres: {}
+        postgres:
+          versions:
+            - 19
     keepasses:
       keepass:
         hostname:
@@ -64,6 +66,7 @@ services:
       image: airtrail
       databases:
         - postgres:
+          version: 19
           envs:
             env: DB_URL
       hosts:
