@@ -2,6 +2,7 @@ import dataclasses
 import typing
 from pathlib import PosixPath
 
+import pulumi
 import pulumi_random as random
 from homelab_extract import GlobalExtract
 from homelab_extract.container import ContainerExtract
@@ -191,6 +192,10 @@ class ServiceDatabaseTypeResource(ComponentResource):
                 option=option,
             )
 
+        pulumi.export(
+            f"{extractor_args.host.name}.{self.service_name}.{self.short_name}",
+            self.password.result,
+        )
         self.register_outputs({})
 
     @property

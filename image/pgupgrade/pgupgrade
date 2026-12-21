@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -eux
+
+${PGBINOLD}/pg_checksums --pgdata=${PGDATAOLD} --enable || true
+
+rm -rf ${PGDATANEW}/*
+${PGBINNEW}/initdb --pgdata=${PGDATANEW} --username=$1
+
+${PGBINNEW}/pg_upgrade --user=$1
+
+cp ${PGDATAOLD}/pg_hba.conf ${PGDATANEW}/pg_hba.conf
+cp ${PGDATAOLD}/postgresql.conf ${PGDATANEW}/postgresql.conf
+cp ${PGDATAOLD}/postgresql.auto.conf ${PGDATANEW}/postgresql.auto.conf

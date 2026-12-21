@@ -5,7 +5,8 @@ ARG BARMAN_VERSION
 RUN apk add --update --no-cache \
     file zstd tar \
     py3-setuptools py3-zstandard \
-    postgresql17-client
+    postgresql17-client \
+    postgresql19-client
 
 RUN apk add --update --no-cache \
     --repository=http://dl-cdn.alpinelinux.org/alpine/edge/testing/ \
