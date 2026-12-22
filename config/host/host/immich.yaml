@@ -65,6 +65,8 @@ services:
       postgres:
         postgres:
           image: vectorchord
+          versions:
+            - 19
       valkey:
         valkey: {}
     keepasses:
@@ -80,6 +82,7 @@ services:
       image: immich-server
       databases:
         - postgres:
+          version: 19
           envs:
             env: DB_URL
         - valkey:

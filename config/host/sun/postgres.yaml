@@ -3,9 +3,9 @@ docker:
     postgres:
       images:
         vectorchord:
-          "17":
+          "19":
             repo: ghcr.io/immich-app/postgres
-            tag: "17-vectorchord0.4.3"
+            tag: "19-vectorchord1.5.0"
             container:
               healthcheck:
               tmpfs:
