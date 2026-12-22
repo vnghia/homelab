@@ -56,6 +56,8 @@ services:
       postgres:
         postgres:
           image: postgis
+          versions:
+            - 19
       valkey:
         valkey: {}
     secrets:
@@ -64,6 +66,7 @@ services:
       image: dawarich
       databases:
         - postgres:
+          version: 19
           envs:
             username: DATABASE_USERNAME
             password: DATABASE_PASSWORD

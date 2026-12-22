@@ -11,9 +11,9 @@ docker:
               tmpfs:
                 - /etc/postgresql
         postgis:
-          "17":
+          "19":
             repo: postgis/postgis
-            tag: "17-3.5"
+            tag: "19-3.7"
         pgvector:
           "17":
             repo: pgvector/pgvector

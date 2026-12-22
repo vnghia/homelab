@@ -20,6 +20,8 @@ services:
     databases:
       postgres:
         postgres:
+          versions:
+            - 19
           config:
             backup:
               minimum-redundancy:
@@ -40,6 +42,7 @@ services:
         - --all
       databases:
         - postgres:
+          version: 19
           envs:
             env: POSTGRES_DSN
       envs:
