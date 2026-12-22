@@ -12,4 +12,4 @@ docker:
         tag: "0.13.16-python3.15-alpine"
       curl:
         repo: alpine/curl
-        tag: "8.23.0"
+        tag: "8.24.0"
