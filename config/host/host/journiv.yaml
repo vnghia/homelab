@@ -44,7 +44,9 @@ services:
                 env: APP_PORT
     databases:
       postgres:
-        postgres: {}
+        postgres:
+          versions:
+            - 19
       valkey:
         valkey: {}
     network:
@@ -60,6 +62,7 @@ services:
       image: journiv
       databases:
         - postgres:
+          version: 19
           envs:
             env: DATABASE_URL
             scheme: postgresql

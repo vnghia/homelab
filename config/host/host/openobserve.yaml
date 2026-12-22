@@ -28,7 +28,9 @@ services:
                 svariable: GRPC_PORT
     databases:
       postgres:
-        postgres: {}
+        postgres:
+          versions:
+            - 19
     secrets:
       encryption: {}
       token: {}
@@ -46,6 +48,7 @@ services:
       image: openobserve
       databases:
         - postgres:
+          version: 19
           envs:
             env: ZO_META_POSTGRES_DSN
       log:

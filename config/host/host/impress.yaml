@@ -85,7 +85,9 @@ services:
                 svariable: COLLABORATION_PORT
     databases:
       postgres:
-        postgres: {}
+        postgres:
+          versions:
+            - 19
       valkey:
         valkey: {}
     keepasses:
@@ -103,6 +105,7 @@ services:
         image: impress-backend
         databases:
           - postgres:
+            version: 19
             envs:
               username: DB_USER
               password: DB_PASSWORD

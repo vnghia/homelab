@@ -45,7 +45,9 @@ services:
                 svariable: RXRESUME_PORT
     databases:
       postgres:
-        rxresume: {}
+        rxresume:
+          versions:
+            - 19
     secrets:
       rxresume-auth: {}
     containers:
@@ -53,6 +55,7 @@ services:
         image: rxresume
         databases:
           - postgres: rxresume
+            version: 19
             envs:
               env: DATABASE_URL
               scheme: postgresql
