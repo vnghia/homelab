@@ -5,7 +5,7 @@ docker:
         postgres:
           "17":
             repo: postgres
-            tag: "17.12-trixie"
+            tag: "19.0-trixie"
           "19":
             repo: postgres
             tag: "19.0-trixie"
