@@ -3,7 +3,7 @@ docker:
     remote:
       stalwart:
         repo: stalwartlabs/stalwart
-        tag: "v1.3.1"
+        tag: "v1.3.2"
   volumes:
     local:
       mail-stalwart-config:
