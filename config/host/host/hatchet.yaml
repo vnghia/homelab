@@ -3,7 +3,7 @@ docker:
     remote:
       hatchet:
         repo: ghcr.io/hatchet-dev/hatchet/hatchet-lite
-        tag: "v0.125.7"
+        tag: "v0.126.5"
   volumes:
     local:
       hatchet-config: {}
