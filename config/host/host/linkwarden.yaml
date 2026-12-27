@@ -56,7 +56,9 @@ services:
                 svariable: PORT
     databases:
       postgres:
-        postgres: {}
+        postgres:
+          versions:
+            - 19
     secrets:
       nextauth: {}
       meilisearch-key: {}
@@ -64,6 +66,7 @@ services:
       image: linkwarden
       databases:
         - postgres:
+          version: 19
           envs:
             env: DATABASE_URL
       healthcheck: {}

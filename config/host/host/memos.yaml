@@ -55,7 +55,9 @@ services:
                 svariable: MORTIS_PORT
     databases:
       postgres:
-        postgres: {}
+        postgres:
+          versions:
+            - 19
     keepasses:
       keepass:
         hostname:
@@ -67,6 +69,7 @@ services:
       image: memos
       databases:
         - postgres:
+          version: 19
           envs:
             env: MEMOS_DSN
       healthcheck:

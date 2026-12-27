@@ -63,7 +63,9 @@ services:
               port: 80
     databases:
       postgres:
-        postgres: {}
+        postgres:
+          versions:
+            - 19
       valkey:
         valkey: {}
     secrets:
@@ -78,6 +80,7 @@ services:
         drop: null
       databases:
         - postgres:
+          version: 19
           envs:
             username: DB_USERNAME
             password: DB_PASSWORD
