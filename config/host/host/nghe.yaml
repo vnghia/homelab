@@ -21,7 +21,9 @@ services:
                 env: NGHE__SERVER__PORT
     databases:
       postgres:
-        postgres: {}
+        postgres:
+          versions:
+            - 19
     secrets:
       key:
         length: 16
@@ -29,6 +31,7 @@ services:
       image: nghe
       databases:
         - postgres:
+          version: 19
           envs:
             env: NGHE__DATABASE__URL
       healthcheck: {}

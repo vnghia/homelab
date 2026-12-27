@@ -55,7 +55,9 @@ services:
                 name: redirect-admin
     databases:
       postgres:
-        postgres: {}
+        postgres:
+          versions:
+            - 19
       valkey:
         valkey: {}
     keepasses:
@@ -68,6 +70,7 @@ services:
       image: paperless
       databases:
         - postgres:
+          version: 19
           envs:
             username: PAPERLESS_DBUSER
             password: PAPERLESS_DBPASS

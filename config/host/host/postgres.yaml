@@ -3,13 +3,10 @@ docker:
     postgres:
       images:
         postgres:
-          "17":
-            repo: postgres
-            tag: "17.12-trixie"
           "19":
             repo: postgres
             tag: "19.0-trixie"
-      version: 17
+      version: 19
       port: 5432
       dir:
         data: /var/lib/postgresql/data

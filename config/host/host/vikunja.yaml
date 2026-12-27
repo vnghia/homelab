@@ -44,7 +44,9 @@ services:
                 svariable: PORT
     databases:
       postgres:
-        postgres: {}
+        postgres:
+          versions:
+            - 19
     files:
       config:
         path:
@@ -78,6 +80,7 @@ services:
       image: vikunja
       databases:
         - postgres:
+          version: 19
           envs:
             username: VIKUNJA_DATABASE_USER
             password: VIKUNJA_DATABASE_PASSWORD
