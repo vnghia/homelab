@@ -52,6 +52,8 @@ services:
       postgres:
         postgres:
           image: pgvector
+          versions:
+            - 19
     secrets:
       webui-key: {}
       client-info: {}
@@ -60,6 +62,7 @@ services:
       image: owebui
       databases:
         - postgres:
+          version: 19
           envs:
             env: DATABASE_URL
       healthcheck: {}
