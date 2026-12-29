@@ -3,7 +3,7 @@ docker:
     remote:
       cadvisor:
         repo: ghcr.io/google/cadvisor
-        tag: "v0.61.1"
+        tag: "v0.62.0"
 services:
   cadvisor:
     variables:
