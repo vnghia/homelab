@@ -3,7 +3,7 @@ docker:
     remote:
       airtrail:
         repo: johly/airtrail
-        tag: "v3.15.1"
+        tag: "v3.17.0"
   volumes:
     local:
       airtrail-uploads: {}
